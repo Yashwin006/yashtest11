@@ -1,0 +1,36 @@
+# Update package list
+sudo apt update -y
+
+# Install Docker
+sudo apt install docker.io -y
+
+# Verify installation
+docker --version
+
+# Start Docker service
+sudo systemctl enable docker
+sudo systemctl start docker
+sudo systemctl status docker
+
+docker --version
+
+docker pull awsdevops3337/apache-website:v1
+
+docker run -d -p 80:80 --name apache-web awsdevops3337/apache-website:v1
+
+-------------------------------
+docker ps
+docker images
+docker stop container_id
+docker logs container_id
+docker volume ls
+--------------------------
+
+docker volume create portainer_data
+
+docker run -d -p 9000:9000 --name portainer --restart=always -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data portainer/portainer-ce
+
+
+
+
+
